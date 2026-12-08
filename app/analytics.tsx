@@ -4,24 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { publicPaths, siteUrl } from './site';
 
-const measurementId = 'G-42KTWTCJ78';
 const preferenceKey = 'detacars-analytics-v1';
 const preferenceLifetime = 180 * 24 * 60 * 60;
-const analyticsDocument = `<!doctype html><meta charset="utf-8"><title>Google Analytics</title>
-<script>
-window.dataLayer = [];
-window.gtag = function () { window.dataLayer.push(arguments); };
-gtag('consent', 'default', {
-  analytics_storage: 'granted', ad_storage: 'denied',
-  ad_user_data: 'denied', ad_personalization: 'denied'
-});
-gtag('js', new Date());
-gtag('config', '${measurementId}', {
-  send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-  cookie_domain: 'none', cookie_expires: 15552000, cookie_update: false,
-  page_location: '${siteUrl}/', page_referrer: '', page_title: 'Detacars'
-});
-</script><script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}" referrerpolicy="no-referrer"></script>`;
 
 type Preference = 'accepted' | 'rejected';
 type AnalyticsWindow = Window & { gtag?: (...args: unknown[]) => void };
@@ -35,7 +19,6 @@ export default function Analytics() {
   const pathname = usePathname();
   const analyticsPath = pathname === '/gizlilik-ve-cerezler' || publicPaths.includes(pathname) ? pathname : null;
   const frame = useRef<HTMLIFrameElement>(null);
-  const lastPath = useRef<string | null>(null);
   const [preference, setPreference] = useState<Preference | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -43,10 +26,7 @@ export default function Analytics() {
   useEffect(() => {
     const refresh = () => {
       const value = readPreference();
-      if (value !== 'accepted') {
-        setLoaded(false);
-        lastPath.current = null;
-      }
+      if (value !== 'accepted') setLoaded(false);
       setPreference(value);
       if (!value) setSettingsOpen(true);
     };
@@ -59,8 +39,7 @@ export default function Analytics() {
     const secure = location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `${preferenceKey}=${value}; Path=/; Max-Age=${preferenceLifetime}; SameSite=Lax${secure}`;
     if (value === 'rejected') {
-      frame.current?.removeAttribute('srcdoc');
-      lastPath.current = null;
+      frame.current?.removeAttribute('src');
       setLoaded(false);
       for (const name of ['_ga', '_ga_42KTWTCJ78']) {
         const expired = `${name}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
@@ -81,12 +60,6 @@ export default function Analytics() {
 
     // The analytics document has no outbound links or forms for enhanced measurement to inspect.
     const pageLocation = new URL(analyticsPath, siteUrl).href;
-    if (readPreference() === 'accepted' && lastPath.current !== analyticsPath) {
-      analytics.gtag('event', 'page_view', {
-        page_location: pageLocation, page_referrer: '', page_title: document.title,
-      });
-      lastPath.current = analyticsPath;
-    }
 
     function trackClick(event: MouseEvent) {
       if (readPreference() !== 'accepted' || !(event.target instanceof Element)) return;
@@ -112,8 +85,8 @@ export default function Analytics() {
 
   return (
     <>
-      {preference === 'accepted' && (
-        <iframe hidden title="Google Analytics" srcDoc={analyticsDocument} onLoad={() => setLoaded(true)} />
+      {preference === 'accepted' && analyticsPath && (
+        <iframe ref={frame} hidden title="Google Analytics" src={'/analytics-frame?page=' + encodeURIComponent(analyticsPath)} referrerPolicy="no-referrer" onLoad={() => setLoaded(true)} />
       )}
       <div className="cookieFooter">
         <a href="/gizlilik-ve-cerezler">Gizlilik ve Çerezler</a>
