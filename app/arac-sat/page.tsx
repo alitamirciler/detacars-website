@@ -114,6 +114,7 @@ export default function AracSatPage() {
 
         <nav>
           <a href="/arac-sat">Araç Alım</a>
+          <a className="valuationNavLink" href="/arabam-ne-kadar-eder">Araç Değerleme</a>
           <a href={`${sahibindenUrl}`} target="_blank" rel="noopener noreferrer">
             Satıştaki Araçlar
           </a>

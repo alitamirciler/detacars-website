@@ -78,6 +78,7 @@ export default function RehberlerPage() {
 
         <nav>
           <Link href="/arac-sat">Araç Alım</Link>
+          <Link className="valuationNavLink" href="/arabam-ne-kadar-eder">Araç Değerleme</Link>
           <Link href="/#satis">Satıştaki Araçlar</Link>
           <Link href="/rehberler">Rehberler</Link>
           <Link href="/#hakkimizda">Hakkımızda</Link>

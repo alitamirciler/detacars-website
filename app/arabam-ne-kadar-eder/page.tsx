@@ -82,6 +82,7 @@ export default function ArabamNeKadarEderPage() {
         </a>
         <nav>
           <a href="/arac-sat">Araç Alım</a>
+          <a className="valuationNavLink" href="/arabam-ne-kadar-eder" aria-current="page">Araç Değerleme</a>
           <a href={sahibindenUrl} target="_blank" rel="noopener noreferrer">
             Satıştaki Araçlar
           </a>
