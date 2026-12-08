@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata, dealerId, mapsUrl, phoneHref, phoneLabel, siteUrl, streetAddress } from '../site';
 import {
   BadgeCheck,
   Banknote,
@@ -24,14 +24,11 @@ const whatsappText =
 const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappText)}`;
 const sahibindenUrl = 'https://detacars.sahibinden.com/';
 
-export const metadata: Metadata = {
-  title: 'Aracını Sat | Bursa’da Araç Alımı ve Değerlendirme | Detacars',
-  description:
-    'Aracınızı satmayı düşünüyorsanız marka, model, kilometre ve araç bilgilerini Detacars ile paylaşın. Bursa’da aracınızı değerlendirelim ve uygun araçlar için satın alma teklifimizi iletelim.',
-  alternates: {
-    canonical: 'https://detacars.com.tr/arac-sat',
-  },
-};
+export const metadata = pageMetadata(
+  '/arac-sat',
+  'Aracını Sat | Bursa’da Araç Alımı ve Değerlendirme | Detacars',
+  'Aracınızı satmayı düşünüyorsanız marka, model, kilometre ve araç bilgilerini Detacars ile paylaşın. Bursa’da aracınızı değerlendirelim ve uygun araçlar için satın alma teklifimizi iletelim.',
+);
 
 export default function AracSatPage() {
   const serviceSchema = {
@@ -53,7 +50,7 @@ export default function AracSatPage() {
       '@type': 'City',
       name: 'Bursa',
     },
-    url: 'https://detacars.com.tr/arac-sat',
+    url: siteUrl + '/arac-sat',
     description:
       'Bursa merkezli araç alım ve değerlendirme hizmeti. Araç bilgileri incelenir, uygun araçlar için satın alma teklifi iletilir.',
   };
@@ -326,7 +323,7 @@ export default function AracSatPage() {
           <article>
             <Store />
             <h3>Fiziksel işletme</h3>
-            <p>Bursa Yeni Oto Merkezi’ndeki işletmemizde yüz yüze görüşebilirsiniz.</p>
+            <p>Bursa Osmangazi’deki işletmemizde yüz yüze görüşebilirsiniz. <a className="textLink" href={mapsUrl}>Yol tarifi alın</a>.</p>
           </article>
 
           <article>
@@ -423,11 +420,11 @@ export default function AracSatPage() {
         <br />
         Detacars Otomotiv Sanayi ve Ticaret Limited Şirketi
         <br />
-        <Phone size={14} /> 0224 211 65 56
+        <Phone size={14} /> <a className="textLink" href={phoneHref}>{phoneLabel}</a>
         <br />
         <Mail size={14} /> info@detacars.com.tr
         <br />
-        <MapPin size={14} /> Bursa
+        <MapPin size={14} /> <a className="textLink" href={mapsUrl}>{streetAddress}, Osmangazi / Bursa</a>
         <br />
         © 2026 Detacars
       </footer>

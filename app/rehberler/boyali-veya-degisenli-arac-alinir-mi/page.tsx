@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../site';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Boyalı veya Değişenli Araç Alınır mı? | Detacars Rehber',
-  description:
-    'Boyalı veya değişenli araç alınır mı? Hasarın yeri, aracın ana iskeleti, onarım kalitesi, satış süresi ve fiyat avantajı üzerinden nasıl değerlendirilmesi gerektiğini anlatıyoruz.',
-};
+export const metadata = pageMetadata(
+  '/rehberler/boyali-veya-degisenli-arac-alinir-mi',
+  'Boyalı veya Değişenli Araç Alınır mı? | Detacars Rehber',
+  'Boyalı veya değişenli araç alınır mı? Hasarın yeri, aracın ana iskeleti, onarım kalitesi, satış süresi ve fiyat avantajı üzerinden nasıl değerlendirilmesi gerektiğini anlatıyoruz.',
+);
 
 export default function BoyaliVeyaDegisenliAracAlinirMiPage() {
   return (

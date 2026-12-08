@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { mapsUrl, pageMetadata, phoneHref, phoneLabel, streetAddress } from '../site';
 import {
   BadgeCheck,
   Banknote,
@@ -21,14 +21,11 @@ const whatsappText =
 const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappText)}`;
 const sahibindenUrl = 'https://detacars.sahibinden.com/';
 
-export const metadata: Metadata = {
-  title: 'Arabam Ne Kadar Eder? İkinci El Araç Değeri | Detacars',
-  description:
-    'Arabam ne kadar eder diye merak ediyorsanız ikinci el araç değerini etkileyen emsal, kilometre, paket, boya-değişen, tramer, kondisyon ve piyasa talebi gibi unsurları öğrenin. Detacars’tan ön değerlendirme ve teklif alın.',
-  alternates: {
-    canonical: 'https://detacars.com.tr/arabam-ne-kadar-eder',
-  },
-};
+export const metadata = pageMetadata(
+  '/arabam-ne-kadar-eder',
+  'Arabam Ne Kadar Eder? İkinci El Araç Değeri | Detacars',
+  'Arabam ne kadar eder diye merak ediyorsanız ikinci el araç değerini etkileyen emsal, kilometre, paket, boya-değişen, tramer, kondisyon ve piyasa talebi gibi unsurları öğrenin. Detacars’tan ön değerlendirme ve teklif alın.',
+);
 
 export default function ArabamNeKadarEderPage() {
   const faqSchema = {
@@ -273,9 +270,9 @@ export default function ArabamNeKadarEderPage() {
       <footer className="footer">
         <strong>DETACARS</strong><br />
         Detacars Otomotiv Sanayi ve Ticaret Limited Şirketi<br />
-        <Phone size={14} /> 0224 211 65 56<br />
+        <Phone size={14} /> <a className="textLink" href={phoneHref}>{phoneLabel}</a><br />
         <Mail size={14} /> info@detacars.com.tr<br />
-        <MapPin size={14} /> Bursa<br />
+        <MapPin size={14} /> <a className="textLink" href={mapsUrl}>{streetAddress}, Osmangazi / Bursa</a><br />
         © 2026 Detacars
       </footer>
     </main>

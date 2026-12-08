@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../site';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Aracınızı Takasa Vermeden Önce Bilmeniz Gerekenler | Detacars',
-  description:
-    'Takas teklifini değerlendirirken yalnızca aracınıza verilen rakama değil, iki aracın gerçek piyasa değeri arasındaki farka odaklanmanız gerekir.',
-};
+export const metadata = pageMetadata(
+  '/rehberler/aracinizi-takasa-vermeden-once-bilmeniz-gerekenler',
+  'Aracınızı Takasa Vermeden Önce Bilmeniz Gerekenler | Detacars',
+  'Takas teklifini değerlendirirken yalnızca aracınıza verilen rakama değil, iki aracın gerçek piyasa değeri arasındaki farka odaklanmanız gerekir.',
+);
 
 export default function AraciniziTakasaVermedenOnceBilmenizGerekenlerPage() {
   return (
@@ -26,6 +26,7 @@ export default function AraciniziTakasaVermedenOnceBilmenizGerekenlerPage() {
           <h1 className="articleTitle">
             Aracınızı Takasa Vermeden Önce Bilmeniz Gerekenler
           </h1>
+        <p><a className="textLink" href="/arabam-ne-kadar-eder">Takas teklifinden önce aracınızın piyasa değerini öğrenin.</a></p>
 
           <p className="articleIntro">
             Takas teklifini değerlendirirken yalnızca kendi aracınıza verilen

@@ -1,3 +1,4 @@
+import { pageMetadata, businessName, dealerId, mapsUrl, phoneHref, phoneLabel, siteUrl, streetAddress } from './site';
 import {
   Car,
   CheckCircle2,
@@ -22,6 +23,12 @@ const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(whatsappTe
 
 const sahibindenUrl = 'https://detacars.sahibinden.com/';
 
+export const metadata = pageMetadata(
+  '/',
+  'Bursa İkinci El Araç Alımı, Satış ve Takas | Detacars',
+  'Bursa Osmangazi’de ikinci el aracınız için ön değerlendirme ve alım teklifi alın. Detacars’ın araç alım, satış ve takas hizmetlerini inceleyin.',
+);
+
 export default function Home() {
   const schema = {
     '@context': 'https://schema.org',
@@ -31,7 +38,10 @@ export default function Home() {
     telephone: '+90 224 211 65 56',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bursa',
+      streetAddress,
+      addressLocality: 'Osmangazi',
+      addressRegion: 'Bursa',
+      postalCode: '16190',
       addressCountry: 'TR',
     },
     areaServed: {
@@ -65,7 +75,7 @@ export default function Home() {
   	<a href="#hakkimizda">Hakkımızda</a>
         </nav>
 
-        <a className="navCta" href={whatsappUrl} target="_blank">
+        <a className="navCta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
           WhatsApp
         </a>
       </header>
@@ -75,7 +85,7 @@ export default function Home() {
           <p className="eyebrow">Premium ve orta üst segment araçlarda</p>
           <h1>Şeffaf değerlendirme. Güvenilir ticaret.</h1>
           <p className="lead">
-            Detacars, premium ve orta üst segment araçlarda uzmanlaşmış güven odaklı
+            Bursa Osmangazi’de faaliyet gösteren Detacars, premium ve orta üst segment araçlarda uzmanlaşmış güven odaklı
             ikinci el otomotiv firmasıdır. Alım, satış ve takas süreçlerinde piyasa
             verilerine dayalı açık bir yaklaşım sunar.
           </p>
@@ -84,7 +94,7 @@ export default function Home() {
             <a className="primary heroButton" href="/arac-sat">
               Aracımı Satmak İstiyorum
             </a>
-            <a className="secondaryDark heroButton" href={sahibindenUrl} target="_blank">
+            <a className="secondaryDark heroButton" href={sahibindenUrl} target="_blank" rel="noopener noreferrer">
               Satıştaki Araçlar
             </a>
           </div>
@@ -204,6 +214,7 @@ export default function Home() {
           >
             <MessageCircle size={20} /> Aracım İçin Teklif Al
           </a>
+          <p><a className="textLink" href="/arabam-ne-kadar-eder">Aracımın değerini nasıl öğrenirim?</a></p>
         </div>
       </section>
 
@@ -223,7 +234,7 @@ export default function Home() {
             <p><CheckCircle2 /> Uygun araçlarda takas değerlendirmesi</p>
           </div>
 
-          <a className="primary" href={sahibindenUrl} target="_blank">
+          <a className="primary" href={sahibindenUrl} target="_blank" rel="noopener noreferrer">
             <Store size={20} /> Sahibinden Mağazamızı İncele
           </a>
         </div>
@@ -254,7 +265,7 @@ export default function Home() {
         <h2>Alırken de satarken de netlik.</h2>
         <p>Şeffaf değerlendirme ve güvenilir ticaret için Detacars ile iletişime geçin.</p>
 
-        <a className="primary" href={whatsappUrl} target="_blank">
+        <a className="primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
           <MessageCircle size={20} /> WhatsApp’tan Yaz
         </a>
       </section>
@@ -264,11 +275,11 @@ export default function Home() {
         <br />
         Detacars Otomotiv Sanayi ve Ticaret Limited Şirketi
         <br />
-        <Phone size={14} /> 0224 211 65 56
+        <Phone size={14} /> <a className="textLink" href={phoneHref}>{phoneLabel}</a>
         <br />
         <Mail size={14} /> info@detacars.com.tr
         <br />
-        <MapPin size={14} /> Bursa
+        <MapPin size={14} /> <a className="textLink" href={mapsUrl}>{streetAddress}, Osmangazi / Bursa</a>
         <br />
         © 2026 Detacars
       </footer>

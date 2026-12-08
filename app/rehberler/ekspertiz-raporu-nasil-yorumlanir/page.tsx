@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../site';
 import { MessageCircle } from 'lucide-react';
 
 const phone = '905383642991';
@@ -10,11 +10,11 @@ const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
   whatsappText
 )}`;
 
-export const metadata: Metadata = {
-  title: 'Ekspertiz Raporu Nasıl Yorumlanır? | Detacars',
-  description:
-    'Ekspertiz raporunda şase, podye, sök-tak, motor terlemesi, boyasız göçük düzeltme ve diğer kusurların araç değerine etkisini öğrenin.',
-};
+export const metadata = pageMetadata(
+  '/rehberler/ekspertiz-raporu-nasil-yorumlanir',
+  'Ekspertiz Raporu Nasıl Yorumlanır? | Detacars',
+  'Ekspertiz raporunda şase, podye, sök-tak, motor terlemesi, boyasız göçük düzeltme ve diğer kusurların araç değerine etkisini öğrenin.',
+);
 
 export default function ArticlePage() {
   return (

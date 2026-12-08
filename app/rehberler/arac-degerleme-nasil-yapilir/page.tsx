@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../site';
 import { MessageCircle } from 'lucide-react';
 
 const phone = '905383642991';
@@ -10,11 +10,11 @@ const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
   whatsappText
 )}`;
 
-export const metadata: Metadata = {
-  title: 'Araç Değerleme Nasıl Yapılır? | Detacars',
-  description:
-    'İkinci el araçlarda kilometre, hasar, boya, değişen, donanım, bakım geçmişi ve piyasa emsallerinin araç değerine etkisini öğrenin.',
-};
+export const metadata = pageMetadata(
+  '/rehberler/arac-degerleme-nasil-yapilir',
+  'Araç Değerleme Nasıl Yapılır? | Detacars',
+  'İkinci el araçlarda kilometre, hasar, boya, değişen, donanım, bakım geçmişi ve piyasa emsallerinin araç değerine etkisini öğrenin.',
+);
 
 export default function ArticlePage() {
   return (
