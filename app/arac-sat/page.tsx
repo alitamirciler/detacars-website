@@ -1,3 +1,4 @@
+import BusinessEmail from '../business-email';
 import { pageMetadata, dealerId, mapsUrl, phoneHref, phoneLabel, siteUrl, streetAddress } from '../site';
 import {
   BadgeCheck,
@@ -422,7 +423,7 @@ export default function AracSatPage() {
         <br />
         <Phone size={14} /> <a className="textLink" href={phoneHref}>{phoneLabel}</a>
         <br />
-        <Mail size={14} /> info@detacars.com.tr
+        <Mail size={14} /> <BusinessEmail />
         <br />
         <MapPin size={14} /> <a className="textLink" href={mapsUrl}>{streetAddress}, Osmangazi / Bursa</a>
         <br />

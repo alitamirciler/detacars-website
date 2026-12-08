@@ -1,3 +1,4 @@
+import BusinessEmail from '../business-email';
 import { businessName, pageMetadata } from '../site';
 
 export const metadata = pageMetadata(
@@ -10,7 +11,7 @@ export default function PrivacyPage() {
     <main className="privacyPage">
       <a href="/">← Detacars ana sayfa</a>
       <h1>Gizlilik ve çerezler</h1>
-      <p>Bu web sitesini {businessName} işletir. Sitedeki veri işleme hakkında <a href="mailto:info@detacars.com.tr">info@detacars.com.tr</a> adresinden bize ulaşabilirsiniz.</p>
+      <p>Bu web sitesini {businessName} işletir. Sitedeki veri işleme hakkında <BusinessEmail /> adresinden bize ulaşabilirsiniz.</p>
       <h2>Çerez tercihiniz</h2>
       <p><code>detacars-analytics-v1</code> çerezi kabul veya ret seçiminizi tarayıcınızda 180 gün saklar. Sayfanın altındaki Çerez tercihleri düğmesiyle seçiminizi değiştirebilirsiniz.</p>
       <h2>Google Analytics</h2>

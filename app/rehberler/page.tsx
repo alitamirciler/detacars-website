@@ -1,3 +1,4 @@
+import BusinessEmail from '../business-email';
 import { pageMetadata } from '../site';
 import Link from 'next/link';
 import {
@@ -158,7 +159,7 @@ export default function RehberlerPage() {
         <br />
         0224 211 65 56
         <br />
-        info@detacars.com.tr
+        <BusinessEmail />
         <br />
         Bursa
         <br />
