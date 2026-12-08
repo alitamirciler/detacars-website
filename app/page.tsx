@@ -71,6 +71,7 @@ export default function Home() {
 
         <nav>
           <a href="/arac-sat">Araç Alım</a>
+          <a className="valuationNavLink" href="/arabam-ne-kadar-eder">Araç Değerleme</a>
   	<a href="#satis">Satıştaki Araçlar</a>
   	<a href="/rehberler">Rehberler</a>
   	<a href="#hakkimizda">Hakkımızda</a>
