@@ -871,3 +871,12 @@ nav{display:flex;gap:28px;color:#333}
     font-size:18px;
   }
 }
+.textLink,.cookieFooter a,.cookieNotice a,.privacyPage a{text-decoration:underline;text-underline-offset:3px}
+.cookieFooter{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:12px 20px;border-top:1px solid #eee;font-size:14px}
+.cookieFooter button,.cookieNotice button{font:inherit;min-height:44px;cursor:pointer}
+.cookieFooter button{border:0;background:transparent;color:inherit;text-decoration:underline}
+.cookieNotice{position:fixed;z-index:50;right:16px;bottom:16px;width:min(420px,calc(100% - 32px));padding:18px;border:1px solid #ddd;border-radius:14px;background:#fff;color:#111;box-shadow:0 8px 32px #0002;font-size:14px;line-height:1.5}
+.cookieNotice div{display:flex;gap:10px}
+.cookieNotice button{flex:1;background:#fff;color:#123c22;border:1px solid #0e8f3d;border-radius:8px;padding:8px 12px;font-weight:700}
+.privacyPage{max-width:760px;margin:auto;padding:42px 24px;line-height:1.65}
+@media(max-width:380px){.nav{padding-inline:12px}.navCta{padding-inline:12px;font-size:15px}.heroButton{white-space:normal}}

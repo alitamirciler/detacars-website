@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../../site';
 import { MessageCircle } from 'lucide-react';
 
 const phone = '905383642991';
@@ -10,11 +10,11 @@ const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
   whatsappText
 )}`;
 
-export const metadata: Metadata = {
-  title: 'İkinci El Araç Satarken Nelere Dikkat Edilmeli? | Detacars',
-  description:
-    'İkinci el araç satarken doğru fiyatlama, ilan hazırlığı, ekspertiz, pazarlık, güvenli ödeme ve noter sürecinde dikkat edilmesi gerekenleri öğrenin.',
-};
+export const metadata = pageMetadata(
+  '/rehberler/ikinci-el-arac-satarken-nelere-dikkat-edilmeli',
+  'İkinci El Araç Satarken Nelere Dikkat Edilmeli? | Detacars',
+  'İkinci el araç satarken doğru fiyatlama, ilan hazırlığı, ekspertiz, pazarlık, güvenli ödeme ve noter sürecinde dikkat edilmesi gerekenleri öğrenin.',
+);
 
 export default function ArticlePage() {
   return (

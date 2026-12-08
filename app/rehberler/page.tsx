@@ -1,3 +1,4 @@
+import { pageMetadata } from '../site';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -58,6 +59,12 @@ const guides = [
     published: true,
   },
 ];
+
+export const metadata = pageMetadata(
+  '/rehberler',
+  'İkinci El Araç Alım, Satış ve Takas Rehberleri | Detacars',
+  'Araç değerleme, ekspertiz, satış ve takas süreçleri için Detacars’ın ikinci el araç rehberlerini okuyun.',
+);
 
 export default function RehberlerPage() {
   return (

@@ -1,10 +1,11 @@
+import { pageMetadata } from '../../site';
 import Link from "next/link";
 
-export const metadata = {
-  title: "Filo Çıkması Araç Alınır mı? | Detacars Rehber",
-  description:
-    "Filo çıkması araç alınır mı? Kurumsal filo araçları gerçekten riskli mi? Detacars'ın ikinci el araç değerlendirme tecrübesiyle hazırlanan kapsamlı rehber.",
-};
+export const metadata = pageMetadata(
+  '/rehberler/filo-cikmasi-arac-alinir-mi',
+  "Filo Çıkması Araç Alınır mı? | Detacars Rehber",
+  "Filo çıkması araç alınır mı? Kurumsal filo araçları gerçekten riskli mi? Detacars'ın ikinci el araç değerlendirme tecrübesiyle hazırlanan kapsamlı rehber.",
+);
 
 export default function Page() {
   return (
@@ -297,7 +298,7 @@ export default function Page() {
             <a
               className="articleCtaButton"
               href="https://wa.me/905383642991"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
             >
               WhatsApp'tan Bizimle İletişime Geçin
             </a>
